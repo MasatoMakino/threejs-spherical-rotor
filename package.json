@@ -54,7 +54,7 @@
     "demo": "npm run buildTS && npx @masatomakino/gulptask-demo-page --compileModule es2020",
     "buildTS": "tsc",
     "typedocs": "npx typedoc --out ./docs/api src/index.ts",
-    "server": "npx browser-sync ./docs/demo -w --port 3000 --ui-port 3001",
+    "server": "npx browser-sync ./docs/demo -w --port 3000 --ui-port 3001 --no-open",
     "watch:demo": "npm run demo -- -W",
     "watch:tsc": "tsc -W --incremental"
   },
