@@ -13,36 +13,21 @@ This is a TypeScript library that provides loop rotation functionality for Three
 All npm commands MUST be executed inside the DevContainer. Do NOT run npm commands directly on the host OS.
 
 ### Architecture
-- Base image: `node:22-bookworm-slim` with Git
-- Image size: ~319MB (optimized from 1.12GB, 72% reduction)
-- Security: `--cap-drop=ALL` (removes all Linux capabilities)
-- Non-root user: `node` (UID:1000, GID:1000)
-- Port forwarding: 3000 (browser-sync), 3001 (browser-sync UI)
+- Base image: `node:26-bookworm-slim`, pinned by digest
+- Non-root user: `node`
+- `.git`, `.devcontainer`, `.github`, `.claude`, `.vscode`, `CLAUDE.md`, and `AGENTS.md` are mounted read-only
+- `node_modules` lives in a named volume, so the host IDE does not resolve the dependencies
+- npm lifecycle scripts do not run on install (`NPM_CONFIG_IGNORE_SCRIPTS=true`)
+- A firewall allows outbound traffic only to the npm registry
+- Port 3000 (browser-sync) is published on `127.0.0.1` with a random host port. Read it with `docker port <container> 3000`
 
-### Security Benefits
-- Host OS npm is never executed (protection from malicious package scripts)
-- Container runs with minimal Linux capabilities (`--cap-drop=ALL`)
-- Non-root user (node) execution in container
-- Automatic `npm audit` on container start
+For the design rationale, see `.devcontainer/DESIGN.md`.
 
-**Note on Security Trade-off:**
-Volume-based node_modules isolation was removed to restore host IDE access to TypeScript type definitions. Security now relies on container user and capability restrictions rather than volume isolation. This trade-off prioritizes developer experience (IDE type support) while maintaining npm execution isolation.
-
-### Commands NOT Used in Container
-
-```bash
-# Git operations cannot be performed in container
-# While Git is installed, the container lacks:
-# - Git authentication credentials
-# - Commit signing keys (GPG/SSH)
-# This is intentional: the container is designed for npm execution isolation only
-git commit    # ❌ No signing keys available
-git push      # ❌ No authentication credentials
-
-# Run Git operations on host OS where credentials and keys are available
-```
+Git runs on the host. The container has no git, no credentials, and no signing keys.
 
 ### Starting the DevContainer
+
+Each worktree has its own DevContainer. In a new worktree, run this command once before the other commands:
 
 ```bash
 devcontainer up --workspace-folder .
@@ -88,17 +73,17 @@ Configuration is handled through:
 
 ### Building and Development
 - `devcontainer exec --workspace-folder . npm run buildTS` - Compile TypeScript to esm/ directory
-- `devcontainer exec --workspace-folder . npm run start:dev` - Start development server with file watching (ports: 3000, 3001)
+- `devcontainer exec --workspace-folder . npm run start:dev` - Start development server with file watching (port 3000)
 - `devcontainer exec --workspace-folder . npm run build` - Full build including TypeScript compilation, demo, and documentation
 - `devcontainer exec --workspace-folder . npm run demo` - Build demo pages
 
 ### Code Quality
 - `devcontainer exec --workspace-folder . npx biome check --write --no-errors-on-unmatched` - Format and lint code
-- `devcontainer exec --workspace-folder . npx biome ci .` - CI mode (used by pre-push hook)
+- `devcontainer exec --workspace-folder . npx biome ci .` - CI mode (used by the CI workflow)
 - `devcontainer exec --workspace-folder . npm run typedocs` - Generate API documentation
 
 ### Development Server
-- `devcontainer exec --workspace-folder . npm run server` - Start BrowserSync server (http://localhost:3000, UI: http://localhost:3001)
+- `devcontainer exec --workspace-folder . npm run server` - Start BrowserSync server on container port 3000
 
 ## Build Output
 
@@ -119,12 +104,7 @@ Uses Vitest with JSDOM environment for testing Three.js components.
 
 ## Git Hooks
 
-This project uses manual Git hooks that delegate commands to the DevContainer:
-
-- **pre-commit**: Runs `npm run pre-commit` (Biome format on staged files)
-- **pre-push**: Runs `npm run pre-push` (Biome CI + tests)
-
-Hooks are located in `.git/hooks/` and automatically start the DevContainer if it's not running.
+The `pre-commit` hook in `.git/hooks/` passes the staged files to `npm run pre-commit` (Biome check with `--write`) in the DevContainer of the working tree. It finds the container by its `devcontainer.local_folder` label, and starts the container when it is not running. CI runs the lint and the tests on each PR, so there is no `pre-push` hook.
 
 ## Release Operations
 
