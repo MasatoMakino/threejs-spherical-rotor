@@ -2,6 +2,7 @@
   "name": "@masatomakino/threejs-spherical-rotor",
   "version": "0.11.1",
   "type": "module",
+  "packageManager": "pnpm@12.16.1",
   "exports": {
     ".": {
       "import": {
@@ -33,8 +34,10 @@
   "devDependencies": {
     "@biomejs/biome": "2.4.7",
     "@masatomakino/gulptask-demo-page": "^0.10.0",
+    "@masatomakino/raf-ticker": "0.6.4",
     "@masatomakino/threejs-drag-watcher": "^0.13.0",
     "@masatomakino/threejs-spherical-controls": "^0.10.1",
+    "@tweenjs/tween.js": "25.0.0",
     "@types/three": "^0.183.1",
     "@types/webxr": "^0.5.19",
     "@vitest/coverage-istanbul": "^4.0.4",
@@ -42,20 +45,21 @@
     "jsdom": "^28.1.0",
     "three": "^0.183.1",
     "typedoc": "^0.28.0",
-    "typescript": "^5.5.4"
+    "typescript": "^5.5.4",
+    "vitest": "4.0.18"
   },
   "scripts": {
     "test": "vitest --run",
     "test:watch": "vitest",
     "coverage": "vitest --coverage --run",
     "pre-commit": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true",
-    "start:dev": "npm run server & npm run watch:tsc & npm run watch:demo",
-    "build": "npm run typedocs & npm run demo",
-    "demo": "npm run buildTS && npx @masatomakino/gulptask-demo-page --compileModule es2020",
+    "start:dev": "pnpm run server & pnpm run watch:tsc & pnpm run watch:demo",
+    "build": "pnpm run typedocs & pnpm run demo",
+    "demo": "pnpm run buildTS && gulptask-demo-page --compileModule es2020",
     "buildTS": "tsc",
-    "typedocs": "npx typedoc --out ./docs/api src/index.ts",
-    "server": "npx browser-sync ./docs/demo -w --port 3000 --ui-port 3001 --no-open",
-    "watch:demo": "npm run demo -- -W",
+    "typedocs": "typedoc --out ./docs/api src/index.ts",
+    "server": "browser-sync ./docs/demo -w --port 3000 --ui-port 3001 --no-open",
+    "watch:demo": "pnpm run demo -W",
     "watch:tsc": "tsc -W --incremental"
   },
   "bugs": {

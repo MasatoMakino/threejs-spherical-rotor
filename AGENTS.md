@@ -8,16 +8,17 @@ This is a TypeScript library that provides loop rotation functionality for Three
 
 ## Development Environment
 
-**This project uses DevContainer for npm isolation to protect against supply chain attacks.**
+**This project uses DevContainer for pnpm isolation to protect against supply chain attacks.**
 
-All npm commands MUST be executed inside the DevContainer. Do NOT run npm commands directly on the host OS.
+All pnpm commands MUST be executed inside the DevContainer. Do NOT run pnpm or npm commands directly on the host OS.
 
 ### Architecture
 - Base image: `node:26-bookworm-slim`, pinned by digest
 - Non-root user: `node`
 - `.git`, `.devcontainer`, `.github`, `.claude`, `.vscode`, `CLAUDE.md`, and `AGENTS.md` are mounted read-only
 - `node_modules` lives in a named volume, so the host IDE does not resolve the dependencies
-- npm lifecycle scripts do not run on install (`NPM_CONFIG_IGNORE_SCRIPTS=true`)
+- Lifecycle scripts and `.pnpmfile.cjs` do not run on install (`pnpm_config_ignore_scripts`, `pnpm_config_ignore_pnpmfile`)
+- `pnpm-workspace.yaml` holds a 7-day release-age gate (`minimumReleaseAge`) and `trustPolicy: no-downgrade`
 - A firewall allows outbound traffic only to the npm registry
 - Port 3000 (browser-sync) is published on `127.0.0.1` with a random host port. Read it with `docker port <container> 3000`
 
@@ -33,16 +34,16 @@ Each worktree has its own DevContainer. In a new worktree, run this command once
 devcontainer up --workspace-folder .
 ```
 
-### Running npm Commands
+### Running pnpm Commands
 
-All npm scripts must be prefixed with `devcontainer exec --workspace-folder .`:
+All pnpm scripts must be prefixed with `devcontainer exec --workspace-folder .`:
 
 ```bash
 # Example: Running tests
-devcontainer exec --workspace-folder . npm test
+devcontainer exec --workspace-folder . pnpm test
 
 # Example: Starting dev server
-devcontainer exec --workspace-folder . npm run start:dev
+devcontainer exec --workspace-folder . pnpm run start:dev
 ```
 
 ### Stopping the DevContainer
@@ -67,23 +68,23 @@ Configuration is handled through:
 **IMPORTANT**: All commands below must be executed inside the DevContainer using `devcontainer exec --workspace-folder .` prefix.
 
 ### Testing
-- `devcontainer exec --workspace-folder . npm test` - Run tests once
-- `devcontainer exec --workspace-folder . npm run test:watch` - Run tests in watch mode
-- `devcontainer exec --workspace-folder . npm run coverage` - Generate test coverage report
+- `devcontainer exec --workspace-folder . pnpm test` - Run tests once
+- `devcontainer exec --workspace-folder . pnpm run test:watch` - Run tests in watch mode
+- `devcontainer exec --workspace-folder . pnpm run coverage` - Generate test coverage report
 
 ### Building and Development
-- `devcontainer exec --workspace-folder . npm run buildTS` - Compile TypeScript to esm/ directory
-- `devcontainer exec --workspace-folder . npm run start:dev` - Start development server with file watching (port 3000)
-- `devcontainer exec --workspace-folder . npm run build` - Full build including TypeScript compilation, demo, and documentation
-- `devcontainer exec --workspace-folder . npm run demo` - Build demo pages
+- `devcontainer exec --workspace-folder . pnpm run buildTS` - Compile TypeScript to esm/ directory
+- `devcontainer exec --workspace-folder . pnpm run start:dev` - Start development server with file watching (port 3000)
+- `devcontainer exec --workspace-folder . pnpm run build` - Full build including TypeScript compilation, demo, and documentation
+- `devcontainer exec --workspace-folder . pnpm run demo` - Build demo pages
 
 ### Code Quality
-- `devcontainer exec --workspace-folder . npx biome check --write --no-errors-on-unmatched` - Format and lint code
-- `devcontainer exec --workspace-folder . npx biome ci .` - CI mode (used by the CI workflow)
-- `devcontainer exec --workspace-folder . npm run typedocs` - Generate API documentation
+- `devcontainer exec --workspace-folder . pnpm exec biome check --write --no-errors-on-unmatched` - Format and lint code
+- `devcontainer exec --workspace-folder . pnpm exec biome ci .` - CI mode (used by the CI workflow)
+- `devcontainer exec --workspace-folder . pnpm run typedocs` - Generate API documentation
 
 ### Development Server
-- `devcontainer exec --workspace-folder . npm run server` - Start BrowserSync server on container port 3000
+- `devcontainer exec --workspace-folder . pnpm run server` - Start BrowserSync server on container port 3000
 
 ## Build Output
 
@@ -104,7 +105,7 @@ Uses Vitest with JSDOM environment for testing Three.js components.
 
 ## Git Hooks
 
-The `pre-commit` hook in `.git/hooks/` passes the staged files to `npm run pre-commit` (Biome check with `--write`) in the DevContainer of the working tree. It finds the container by its `devcontainer.local_folder` label, and starts the container when it is not running. CI runs the lint and the tests on each PR, so there is no `pre-push` hook.
+The `pre-commit` hook in `.git/hooks/` passes the staged files to `pnpm run pre-commit` (Biome check with `--write`) in the DevContainer of the working tree. It finds the container by its `devcontainer.local_folder` label, and starts the container when it is not running. CI runs the lint and the tests on each PR, so there is no `pre-push` hook.
 
 ## Release Operations
 
