@@ -12,7 +12,7 @@ A TypeScript library that provides automated rotation functionality for Three.js
 ## Features
 
 - **Automated Camera Rotation**: Configurable rotation animations for spherical camera controls
-- **Multiple Rotation Types**: 
+- **Multiple Rotation Types**:
   - Infinite horizontal rotation (theta)
   - Loop rotation for vertical movement (phi)
   - Loop rotation for horizontal movement (theta)
@@ -38,7 +38,7 @@ npm install @masatomakino/threejs-spherical-rotor
 This library requires the following peer dependencies to be installed in your project:
 
 - `three` (>=0.126.0 <1.0.0)
-- `@masatomakino/threejs-spherical-controls` (^0.10.0)  
+- `@masatomakino/threejs-spherical-controls` (^0.10.0)
 - `@masatomakino/threejs-drag-watcher` (0.10.1 - 0.13.x)
 
 These dependencies are automatically resolved when you install the package.
@@ -48,14 +48,22 @@ These dependencies are automatically resolved when you install the package.
 ### Basic Usage with AutoSphericalRotor
 
 ```javascript
-import { AutoSphericalRotor } from '@masatomakino/threejs-spherical-rotor';
-import { SphericalController, SphericalControllerUtil } from '@masatomakino/threejs-spherical-controls';
-import { DragWatcher, SleepWatcher } from '@masatomakino/threejs-drag-watcher';
-import { Scene, PerspectiveCamera, WebGLRenderer, Spherical } from 'three';
+import { AutoSphericalRotor } from "@masatomakino/threejs-spherical-rotor";
+import {
+  SphericalController,
+  SphericalControllerUtil,
+} from "@masatomakino/threejs-spherical-controls";
+import { DragWatcher, SleepWatcher } from "@masatomakino/threejs-drag-watcher";
+import { Scene, PerspectiveCamera, WebGLRenderer, Spherical } from "three";
 
 // Setup your Three.js scene, camera, and renderer
 const scene = new Scene();
-const camera = new PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const camera = new PerspectiveCamera(
+  75,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  1000,
+);
 const renderer = new WebGLRenderer();
 
 // Create spherical controller
@@ -75,32 +83,32 @@ rotor.watch({
   loopPhi: {
     min: 0,
     max: Math.PI,
-    duration: 5000 // 5 seconds
+    duration: 5000, // 5 seconds
   },
-  
+
   // Horizontal loop rotation
   loopTheta: {
     min: 0,
     max: Math.PI / 2,
-    duration: 3000 // 3 seconds
+    duration: 3000, // 3 seconds
   },
-  
+
   // Zoom loop rotation
   loopR: {
     min: 50,
     max: 150,
-    duration: 4000 // 4 seconds
+    duration: 4000, // 4 seconds
   },
-  
+
   // Default zoom level when stopping
-  defaultR: 100
+  defaultR: 100,
 });
 ```
 
 ### Manual Control with SphericalRotor
 
 ```javascript
-import { SphericalRotor } from '@masatomakino/threejs-spherical-rotor';
+import { SphericalRotor } from "@masatomakino/threejs-spherical-rotor";
 
 // Create rotor without automatic user interaction detection
 const rotor = new SphericalRotor(control);
@@ -109,7 +117,7 @@ const rotor = new SphericalRotor(control);
 rotor.config = {
   speed: 0.01,
   loopPhi: { min: 0.1, max: Math.PI - 0.1, duration: 6000 },
-  defaultR: 100
+  defaultR: 100,
 };
 
 // Manually start rotation
@@ -131,24 +139,24 @@ interface SphericalRotorConfig {
   // Infinite horizontal rotation speed (radians per frame)
   // Note: Can be combined with loopTheta for complex theta motion
   speed?: number;
-  
+
   // Vertical loop rotation (0 to π radians)
   loopPhi?: LoopParameter;
-  
+
   // Horizontal loop rotation (-π to π radians)
   // Note: When used with speed, both rotations apply simultaneously
   loopTheta?: LoopParameter;
-  
+
   // Zoom loop rotation
   loopR?: LoopParameter;
-  
+
   // Default radius when stopping rotation
   defaultR?: number;
 }
 
 interface LoopParameter {
-  min?: number;    // Minimum value
-  max?: number;    // Maximum value
+  min?: number; // Minimum value
+  max?: number; // Maximum value
   duration?: number; // Animation duration in milliseconds
 }
 ```
@@ -156,12 +164,14 @@ interface LoopParameter {
 ### Rotation Behavior
 
 When both `speed` and `loopTheta` are configured:
+
 - **Both rotations apply simultaneously** to the theta (horizontal) axis
 - `speed` provides continuous infinite rotation
 - `loopTheta` provides oscillating loop motion within the specified range
 - The combined effect creates complex horizontal movement patterns
 
 **Typical Usage Patterns:**
+
 - Use `speed` alone for simple infinite horizontal rotation
 - Use `loopTheta` alone for oscillating horizontal motion
 - Combine both for complex motion effects (advanced usage)
@@ -251,7 +261,7 @@ MIT License. See [LICENSE](LICENSE) file for details.
 ## Dependencies
 
 - **Runtime**: No runtime dependencies (uses peer dependencies)
-- **Peer Dependencies**: 
+- **Peer Dependencies**:
   - `three` (>=0.126.0 <1.0.0)
   - `@masatomakino/threejs-spherical-controls` (^0.10.0)
   - `@masatomakino/threejs-drag-watcher` (0.10.1 - 0.13.x)
