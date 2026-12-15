@@ -32,7 +32,7 @@
     "three": ">=0.126.0 <1.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.7",
+    "@biomejs/biome": "2.6.10",
     "@masatomakino/gulptask-demo-page": "^0.10.0",
     "@masatomakino/raf-ticker": "0.6.4",
     "@masatomakino/threejs-drag-watcher": "^0.13.0",
