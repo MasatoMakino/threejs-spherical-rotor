@@ -42,7 +42,7 @@
     "@types/webxr": "^0.5.19",
     "@vitest/coverage-istanbul": "5.1.2",
     "browser-sync": "^3.0.2",
-    "jsdom": "^28.1.0",
+    "jsdom": "^31.0.1",
     "three": "^0.187.0",
     "typedoc": "^0.28.0",
     "typescript": "^5.5.4",
