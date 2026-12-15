@@ -46,13 +46,13 @@ devcontainer up --workspace-folder .
 
 ```bash
 # Lint check
-devcontainer exec --workspace-folder . npx biome ci .
+devcontainer exec --workspace-folder . pnpm exec biome ci .
 
 # Test execution
-devcontainer exec --workspace-folder . npm test
+devcontainer exec --workspace-folder . pnpm test
 
 # Build check
-devcontainer exec --workspace-folder . npm run build
+devcontainer exec --workspace-folder . pnpm run build
 ```
 
 **Important**: If any step fails, abort the workflow and resolve the issues before continuing

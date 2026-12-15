@@ -203,25 +203,25 @@ Check the [demo page](https://masatomakino.github.io/threejs-spherical-rotor/dem
 
 ```bash
 # Install dependencies
-npm install
+pnpm install --frozen-lockfile
 
 # Build TypeScript
-npm run buildTS
+pnpm run buildTS
 
 # Run tests
-npm test
+pnpm test
 
 # Run tests in watch mode
-npm run test:watch
+pnpm run test:watch
 
 # Generate coverage report
-npm run coverage
+pnpm run coverage
 
 # Build demo pages
-npm run demo
+pnpm run demo
 
 # Start development server
-npm run start:dev
+pnpm run start:dev
 ```
 
 ### Project Structure
