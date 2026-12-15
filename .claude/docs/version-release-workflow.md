@@ -179,4 +179,3 @@ Verification after release completion:
 - `.devcontainer/Dockerfile`: DevContainer image definition
 - `AGENTS.md`: Development workflow documentation
 - `.git/hooks/pre-commit`: Pre-commit hook for code quality
-- `.git/hooks/pre-push`: Pre-push hook for CI checks
