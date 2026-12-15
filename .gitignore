@@ -65,6 +65,7 @@ typings/
 lib/
 esm/
 local-notes/
+.claude/worktrees/
 
 # AI agent harness files
 **/.claude/**/*.local.*
