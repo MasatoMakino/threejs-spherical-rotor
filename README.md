@@ -2,10 +2,9 @@
 
 > Loop rotation plugin for threejs-spherical-controls.
 
-[![MIT License](http://img.shields.io/badge/license-MIT-blue.svg?style=flat)](LICENSE)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](LICENSE)
 [![npm version](https://badge.fury.io/js/@masatomakino%2Fthreejs-spherical-rotor.svg)](https://badge.fury.io/js/@masatomakino%2Fthreejs-spherical-rotor)
-
-[![ReadMe Card](https://github-readme-stats.vercel.app/api/pin/?username=MasatoMakino&repo=threejs-spherical-rotor)](https://github.com/MasatoMakino/threejs-spherical-rotor)
+[![build test](https://github.com/MasatoMakino/threejs-spherical-rotor/actions/workflows/ci_main.yml/badge.svg)](https://github.com/MasatoMakino/threejs-spherical-rotor/actions/workflows/ci_main.yml)
 
 A TypeScript library that provides automated rotation functionality for Three.js spherical camera controls. It extends `@masatomakino/threejs-spherical-controls` with configurable loop rotation capabilities in theta (horizontal), phi (vertical), and radius (zoom) dimensions.
 
