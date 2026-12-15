@@ -177,6 +177,6 @@ Verification after release completion:
 
 - `.devcontainer/devcontainer.json`: DevContainer configuration
 - `.devcontainer/Dockerfile`: DevContainer image definition
-- `CLAUDE.md`: Development workflow documentation
+- `AGENTS.md`: Development workflow documentation
 - `.git/hooks/pre-commit`: Pre-commit hook for code quality
 - `.git/hooks/pre-push`: Pre-push hook for CI checks
