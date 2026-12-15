@@ -37,7 +37,7 @@
     "@masatomakino/threejs-spherical-controls": "^0.10.1",
     "@types/three": "^0.183.1",
     "@types/webxr": "^0.5.19",
-    "@vitest/coverage-istanbul": "^4.0.4",
+    "@vitest/coverage-istanbul": "^5.1.0",
     "browser-sync": "^3.0.2",
     "jsdom": "^28.1.0",
     "three": "^0.183.1",
