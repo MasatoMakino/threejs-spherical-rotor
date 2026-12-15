@@ -3,14 +3,14 @@ import { describe, expect, test } from "vitest";
 import { initConfig, extractSphericalParam } from "../src/index.js";
 
 describe("SphericalRotorConfig", () => {
-  test("init", () => {
+  test("initConfig fills every loop parameter when no config is given", () => {
     const config = initConfig(undefined);
     expect(config.loopPhi).toBeTruthy();
     expect(config.loopTheta).toBeTruthy();
     expect(config.loopR).toBeTruthy();
   });
 
-  test("init with params", () => {
+  test("initConfig keeps the given loop durations", () => {
     const config = initConfig({
       loopPhi: {
         duration: 1,
@@ -28,7 +28,7 @@ describe("SphericalRotorConfig", () => {
     expect(config.loopR?.duration).toBe(3);
   });
 
-  test("extractParam", () => {
+  test("extractSphericalParam returns a parameter only when the loop has min, max, and duration", () => {
     const testParam = (type: SphericalParamType) => {
       const config = initConfig({});
       const getLoopType = (type: SphericalParamType) => {
