@@ -21,3 +21,10 @@ updates:
       semver-major-days: 30     # Breaking changes - extended review period
       semver-minor-days: 7      # Feature additions - moderate review period
       semver-patch-days: 3      # Security fixes - faster but still controlled
+
+  - package-ecosystem: "docker"
+    directory: "/.devcontainer"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
