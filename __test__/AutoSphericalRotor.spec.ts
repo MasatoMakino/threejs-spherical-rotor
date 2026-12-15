@@ -39,15 +39,14 @@ describe("AutoSphericalRotor", () => {
     RAFTicker.emitTickEvent(time);
   };
 
-  test("constructor", () => {
+  test("watch, pause, and resume run without a config", () => {
     const { autoRotor } = generateRotor();
-    expect(autoRotor).toBeTruthy();
     autoRotor.watch();
     autoRotor.pause();
     autoRotor.resume();
   });
 
-  test("sleep", () => {
+  test("rotation starts only after the sleep timeout of the watcher", () => {
     const { cameraController, autoRotor } = generateRotor();
     const defaultTimeout = 10 * 1000;
     autoRotor.watch(
