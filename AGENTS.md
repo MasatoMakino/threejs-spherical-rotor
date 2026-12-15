@@ -20,7 +20,7 @@ All pnpm commands MUST be executed inside the DevContainer. Do NOT run pnpm or n
 - Lifecycle scripts and `.pnpmfile.cjs` do not run on install (`pnpm_config_ignore_scripts`, `pnpm_config_ignore_pnpmfile`)
 - `pnpm-workspace.yaml` holds a 7-day release-age gate (`minimumReleaseAge`) and `trustPolicy: no-downgrade`
 - A firewall allows outbound traffic only to the npm registry
-- Port 3000 (browser-sync) is published on `127.0.0.1` with a random host port. Read it with `docker port <container> 3000`
+- Port 3456 (the demo-showcase dev server) is published on `127.0.0.1` with a random host port. Read it with `docker port <container> 3456`
 
 For the design rationale, see `.devcontainer/DESIGN.md`.
 
@@ -74,7 +74,7 @@ Configuration is handled through:
 
 ### Building and Development
 - `devcontainer exec --workspace-folder . pnpm run buildTS` - Compile TypeScript to esm/ directory
-- `devcontainer exec --workspace-folder . pnpm run start:dev` - Start development server with file watching (port 3000)
+- `devcontainer exec --workspace-folder . pnpm run start:dev` - Start the demo dev server and the TypeScript watcher (port 3456)
 - `devcontainer exec --workspace-folder . pnpm run build` - Full build: TypeScript compilation and demo pages
 - `devcontainer exec --workspace-folder . pnpm run demo` - Build demo pages
 
@@ -83,7 +83,7 @@ Configuration is handled through:
 - `devcontainer exec --workspace-folder . pnpm exec biome ci .` - CI mode (used by the CI workflow)
 
 ### Development Server
-- `devcontainer exec --workspace-folder . pnpm run server` - Start BrowserSync server on container port 3000
+- `devcontainer exec --workspace-folder . pnpm run server` - Start the demo-showcase dev server on container port 3456
 
 ## Build Output
 
