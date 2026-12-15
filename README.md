@@ -25,8 +25,6 @@ A TypeScript library that provides automated rotation functionality for Three.js
 
 [Demo Page](https://masatomakino.github.io/threejs-spherical-rotor/demo/)
 
-[API documents](https://masatomakino.github.io/threejs-spherical-rotor/api/index.html)
-
 ## Installation
 
 ```bash

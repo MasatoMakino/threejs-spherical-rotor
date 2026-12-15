@@ -75,13 +75,12 @@ Configuration is handled through:
 ### Building and Development
 - `devcontainer exec --workspace-folder . pnpm run buildTS` - Compile TypeScript to esm/ directory
 - `devcontainer exec --workspace-folder . pnpm run start:dev` - Start development server with file watching (port 3000)
-- `devcontainer exec --workspace-folder . pnpm run build` - Full build including TypeScript compilation, demo, and documentation
+- `devcontainer exec --workspace-folder . pnpm run build` - Full build: TypeScript compilation and demo pages
 - `devcontainer exec --workspace-folder . pnpm run demo` - Build demo pages
 
 ### Code Quality
 - `devcontainer exec --workspace-folder . pnpm exec biome check --write --no-errors-on-unmatched` - Format and lint code
 - `devcontainer exec --workspace-folder . pnpm exec biome ci .` - CI mode (used by the CI workflow)
-- `devcontainer exec --workspace-folder . pnpm run typedocs` - Generate API documentation
 
 ### Development Server
 - `devcontainer exec --workspace-folder . pnpm run server` - Start BrowserSync server on container port 3000
@@ -90,7 +89,6 @@ Configuration is handled through:
 
 - **esm/**: Compiled JavaScript modules with TypeScript declarations
 - **docs/demo/**: Built demo pages
-- **docs/api/**: Generated TypeDoc API documentation
 
 ## Dependencies
 

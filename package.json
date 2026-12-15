@@ -44,7 +44,6 @@
     "browser-sync": "^3.0.2",
     "jsdom": "^31.0.1",
     "three": "^0.187.0",
-    "typedoc": "^0.28.0",
     "typescript": "^5.5.4",
     "vitest": "5.1.2"
   },
@@ -55,10 +54,9 @@
     "lint": "biome check .",
     "pre-commit": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true",
     "start:dev": "pnpm run server & pnpm run watch:tsc & pnpm run watch:demo",
-    "build": "pnpm run typedocs & pnpm run demo",
+    "build": "pnpm run demo",
     "demo": "pnpm run buildTS && gulptask-demo-page --compileModule es2020",
     "buildTS": "tsc",
-    "typedocs": "typedoc --out ./docs/api src/index.ts",
     "server": "browser-sync ./docs/demo -w --port 3000 --ui-port 3001 --no-open",
     "watch:demo": "pnpm run demo -W",
     "watch:tsc": "tsc -W --incremental"
