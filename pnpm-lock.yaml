@@ -177,7 +177,7 @@ importers:
         version: 0.6.4
       '@masatomakino/threejs-drag-watcher':
         specifier: ^0.13.3
-        version: 0.13.3(@masatomakino/raf-ticker@0.6.4)(three@0.187.0)
+        version: 0.13.4(@masatomakino/raf-ticker@0.6.4)(three@0.187.0)
       '@masatomakino/threejs-spherical-controls':
         specifier: ^0.10.2
         version: 0.10.2(@masatomakino/raf-ticker@0.6.4)(@tweenjs/tween.js@25.0.0)(eventemitter3@5.0.1)(three@0.187.0)
@@ -499,10 +499,10 @@ packages:
   '@masatomakino/raf-ticker@0.6.4':
     resolution: {integrity: sha512-D5vGV0rb6ZK7AHO0YK8shZMANKOVZdUeYiH1SIzQXR0KCrvOrajkf40nFpxgaHKJifEwGRbF0pB35vk5MdU4zw==}
 
-  '@masatomakino/threejs-drag-watcher@0.13.3':
-    resolution: {integrity: sha512-Eet2Vw/H2axeXg64Lfdh3eIvHLRdK7A+ogO59C4JNyAd2KneXZ0aEcSltnTkjJTt4S8GG/lKs6+xS9EL/u1AVg==}
+  '@masatomakino/threejs-drag-watcher@0.13.4':
+    resolution: {integrity: sha512-Bbtbo0vZr3KEspsQDGjeiMAS/oprSt6tnw3a684lZr7VFc/qlDYuPXT9hd3x8jj3iVNYOonIKLfUW39bty9XNg==}
     peerDependencies:
-      '@masatomakino/raf-ticker': 0.5.3 - 0.6.x
+      '@masatomakino/raf-ticker': 0.5.3 - 0.7.x
       three: '>=0.126.0 <1.0.0'
 
   '@masatomakino/threejs-spherical-controls@0.10.2':
@@ -1562,7 +1562,7 @@ snapshots:
     dependencies:
       eventemitter3: 5.0.1
 
-  '@masatomakino/threejs-drag-watcher@0.13.3(@masatomakino/raf-ticker@0.6.4)(three@0.187.0)':
+  '@masatomakino/threejs-drag-watcher@0.13.4(@masatomakino/raf-ticker@0.6.4)(three@0.187.0)':
     dependencies:
       '@masatomakino/raf-ticker': 0.6.4
       eventemitter3: 5.0.1
