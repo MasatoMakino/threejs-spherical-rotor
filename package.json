@@ -34,7 +34,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
     "@masatomakino/demo-showcase": "^0.1.4",
-    "@masatomakino/raf-ticker": "0.6.4",
+    "@masatomakino/raf-ticker": "0.7.0",
     "@masatomakino/threejs-drag-watcher": "^0.13.3",
     "@masatomakino/threejs-spherical-controls": "^0.10.2",
     "@tweenjs/tween.js": "25.0.0",
