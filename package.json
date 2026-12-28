@@ -42,7 +42,7 @@
     "@types/webxr": "^0.5.19",
     "@vitest/coverage-istanbul": "5.1.2",
     "jsdom": "^31.0.1",
-    "three": "^0.187.0",
+    "three": "^0.188.0",
     "typescript": "^7.0.2",
     "vitest": "5.1.2"
   },
