@@ -173,14 +173,14 @@ importers:
         specifier: ^0.1.4
         version: 0.1.5(@types/node@24.10.0)(esbuild@0.27.2)(terser@5.51.4)
       '@masatomakino/raf-ticker':
-        specifier: 0.6.4
-        version: 0.6.4
+        specifier: 0.7.0
+        version: 0.7.0
       '@masatomakino/threejs-drag-watcher':
         specifier: ^0.13.3
-        version: 0.13.4(@masatomakino/raf-ticker@0.6.4)(three@0.187.0)
+        version: 0.13.4(@masatomakino/raf-ticker@0.7.0)(three@0.187.0)
       '@masatomakino/threejs-spherical-controls':
         specifier: ^0.10.2
-        version: 0.10.3(@masatomakino/raf-ticker@0.6.4)(@tweenjs/tween.js@25.0.0)(eventemitter3@5.0.1)(three@0.187.0)
+        version: 0.10.3(@masatomakino/raf-ticker@0.7.0)(@tweenjs/tween.js@25.0.0)(eventemitter3@5.0.1)(three@0.187.0)
       '@tweenjs/tween.js':
         specifier: 25.0.0
         version: 25.0.0
@@ -496,8 +496,8 @@ packages:
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@masatomakino/raf-ticker@0.6.4':
-    resolution: {integrity: sha512-D5vGV0rb6ZK7AHO0YK8shZMANKOVZdUeYiH1SIzQXR0KCrvOrajkf40nFpxgaHKJifEwGRbF0pB35vk5MdU4zw==}
+  '@masatomakino/raf-ticker@0.7.0':
+    resolution: {integrity: sha512-AiOMQbeKc68GnOU3D7AYt7I9PSXo7+Y2wuZ9Kh2/anVcriAwKUDPPly3G5BowNO7pUXIvHG6zQ6RcDHtI7dzPQ==}
 
   '@masatomakino/threejs-drag-watcher@0.13.4':
     resolution: {integrity: sha512-Bbtbo0vZr3KEspsQDGjeiMAS/oprSt6tnw3a684lZr7VFc/qlDYuPXT9hd3x8jj3iVNYOonIKLfUW39bty9XNg==}
@@ -1556,19 +1556,19 @@ snapshots:
       - tsx
       - yaml
 
-  '@masatomakino/raf-ticker@0.6.4':
+  '@masatomakino/raf-ticker@0.7.0':
     dependencies:
       eventemitter3: 5.0.1
 
-  '@masatomakino/threejs-drag-watcher@0.13.4(@masatomakino/raf-ticker@0.6.4)(three@0.187.0)':
+  '@masatomakino/threejs-drag-watcher@0.13.4(@masatomakino/raf-ticker@0.7.0)(three@0.187.0)':
     dependencies:
-      '@masatomakino/raf-ticker': 0.6.4
+      '@masatomakino/raf-ticker': 0.7.0
       eventemitter3: 5.0.1
       three: 0.187.0
 
-  '@masatomakino/threejs-spherical-controls@0.10.3(@masatomakino/raf-ticker@0.6.4)(@tweenjs/tween.js@25.0.0)(eventemitter3@5.0.1)(three@0.187.0)':
+  '@masatomakino/threejs-spherical-controls@0.10.3(@masatomakino/raf-ticker@0.7.0)(@tweenjs/tween.js@25.0.0)(eventemitter3@5.0.1)(three@0.187.0)':
     dependencies:
-      '@masatomakino/raf-ticker': 0.6.4
+      '@masatomakino/raf-ticker': 0.7.0
       '@tweenjs/tween.js': 25.0.0
       eventemitter3: 5.0.1
       three: 0.187.0
